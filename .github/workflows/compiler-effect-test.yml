@@ -1,8 +1,8 @@
-name: Compiler Effect Tests
+name: Zhengqing Baseline Build
 
 on:
   push:
-    branches: [feature/compiler-effect-analysis]
+    branches: [debug/zhengqing-baseline]
 
 permissions:
   contents: read
@@ -15,6 +15,8 @@ jobs:
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
+        with:
+          ref: ad3d98933df63287a4553869332ab6e77dbde8f5
 
       - name: Install Zig 0.16.0
         uses: mlugg/setup-zig@v2
@@ -32,7 +34,3 @@ jobs:
       - name: Test Zhengqing's original analysis
         working-directory: jac
         run: ./zig-out/bin/jac test jaclang/compiler/tests/test_tool_usage.jac
-
-      - name: Test compiler effect analysis
-        working-directory: jac
-        run: ./zig-out/bin/jac test jaclang/compiler/tests/test_tool_effect.jac
